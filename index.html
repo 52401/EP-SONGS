@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b14"><title>EP SONG — Music & Community</title>
+<meta name="theme-color" content="#050505"><title>EP SONGS — Music & Community</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#090b16;--panel:#151827;--panel2:#20243a;--line:#4a3d2b;--text:#fff9eb;--muted:#c4bdad;--purple:#d6a84f;--pink:#f0c96d;--gold:#f2c66d;--gold-deep:#9c6b22;--teal:#39d6a0}
@@ -25,208 +25,31 @@ a{color:#f2ce7e}
 .subscriber-note{max-width:680px}
 @media(max-width:560px){.subscriber-banner{gap:11px;padding:14px 18px}.subscriber-banner .live-dot{width:13px;height:13px;flex-basis:13px}}
 
+
+/* Apple Music-inspired EP SONG refresh */
+:root{--bg:#050505;--panel:#111114;--panel2:#1b1b20;--line:#303036;--text:#f7f7f8;--muted:#a5a5ad;--purple:#fa233b;--pink:#ff5265;--gold:#ff334b;--gold-deep:#a3152b;--teal:#37d67a}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(250,35,59,.16),transparent 36%),#050505;color:#f7f7f8}
+.brand span{color:#fa233b;text-shadow:0 0 24px #fa233b44}
+button{background:#fa233b;color:white;box-shadow:none;border-radius:999px}
+button:hover{background:#d91d32}
+button.secondary,.navbtn.active{background:#242428;border:1px solid #44444b;color:#fff}
+.navbtn{color:#b5b5bc}
+.panel,.card{background:#111114;border:1px solid #29292f;box-shadow:0 14px 35px #0008;border-radius:20px}
+.hero{background:linear-gradient(125deg,#19191e,#09090b 70%);border:1px solid #303036;box-shadow:none}
+.eyebrow{color:#fa5266}
+input,textarea,select{background:#09090b!important;border-color:#38383f!important;color:#fff!important}
+.subscriber-banner{border-color:#25764a;background:#092218;box-shadow:none}
+.plan-highlight{padding:22px;border:1px solid #35353b;border-radius:18px;background:linear-gradient(120deg,#17171b,#0b0b0d)}
+.plan-highlight h2{font-size:clamp(28px,4vw,40px);margin:5px 0}
+.cover{border-radius:14px}
+.artist-chip{background:#1c1c21;border-color:#36363d;color:#f3f3f5}
+.request-panel{background:#0b0b0e;border-color:#34343b}
+.notice{background:#241014;border-color:#69212d;color:#ffdce1}
+footer{border-color:#28282e}
+@media(max-width:700px){header{align-items:flex-start}.brand{font-size:22px}}
 </style></head>
 <body><div class="wrap">
-<header><div class="brand">EP <span>SONG</span></div><div id="localeTools" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label for="countryLanguage" class="small">Country / language</label><select id="countryLanguage" aria-label="Select your country to translate the site" style="max-width:260px;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:10px">
-<option value="">Select country / language</option>
-<option value="ps" data-country="Afghanistan">Afghanistan — ps</option>
-<option value="sq" data-country="Albania">Albania — sq</option>
-<option value="ar" data-country="Algeria">Algeria — ar</option>
-<option value="ca" data-country="Andorra">Andorra — ca</option>
-<option value="pt" data-country="Angola">Angola — pt</option>
-<option value="en" data-country="Antigua and Barbuda">Antigua and Barbuda — en</option>
-<option value="es" data-country="Argentina">Argentina — es</option>
-<option value="hy" data-country="Armenia">Armenia — hy</option>
-<option value="en" data-country="Australia">Australia — en</option>
-<option value="de" data-country="Austria">Austria — de</option>
-<option value="az" data-country="Azerbaijan">Azerbaijan — az</option>
-<option value="en" data-country="Bahamas">Bahamas — en</option>
-<option value="ar" data-country="Bahrain">Bahrain — ar</option>
-<option value="bn" data-country="Bangladesh">Bangladesh — bn</option>
-<option value="en" data-country="Barbados">Barbados — en</option>
-<option value="be" data-country="Belarus">Belarus — be</option>
-<option value="nl" data-country="Belgium">Belgium — nl</option>
-<option value="en" data-country="Belize">Belize — en</option>
-<option value="fr" data-country="Benin">Benin — fr</option>
-<option value="dz" data-country="Bhutan">Bhutan — dz</option>
-<option value="es" data-country="Bolivia">Bolivia — es</option>
-<option value="bs" data-country="Bosnia and Herzegovina">Bosnia and Herzegovina — bs</option>
-<option value="en" data-country="Botswana">Botswana — en</option>
-<option value="pt" data-country="Brazil">Brazil — pt</option>
-<option value="ms" data-country="Brunei">Brunei — ms</option>
-<option value="bg" data-country="Bulgaria">Bulgaria — bg</option>
-<option value="fr" data-country="Burkina Faso">Burkina Faso — fr</option>
-<option value="fr" data-country="Burundi">Burundi — fr</option>
-<option value="pt" data-country="Cabo Verde">Cabo Verde — pt</option>
-<option value="km" data-country="Cambodia">Cambodia — km</option>
-<option value="fr" data-country="Cameroon">Cameroon — fr</option>
-<option value="en" data-country="Canada">Canada — en</option>
-<option value="fr" data-country="Central African Republic">Central African Republic — fr</option>
-<option value="fr" data-country="Chad">Chad — fr</option>
-<option value="es" data-country="Chile">Chile — es</option>
-<option value="zh-CN" data-country="China">China — zh-CN</option>
-<option value="es" data-country="Colombia">Colombia — es</option>
-<option value="ar" data-country="Comoros">Comoros — ar</option>
-<option value="fr" data-country="Congo (Republic)">Congo (Republic) — fr</option>
-<option value="es" data-country="Costa Rica">Costa Rica — es</option>
-<option value="fr" data-country="Côte d’Ivoire">Côte d’Ivoire — fr</option>
-<option value="hr" data-country="Croatia">Croatia — hr</option>
-<option value="es" data-country="Cuba">Cuba — es</option>
-<option value="el" data-country="Cyprus">Cyprus — el</option>
-<option value="cs" data-country="Czechia">Czechia — cs</option>
-<option value="fr" data-country="Democratic Republic of the Congo">Democratic Republic of the Congo — fr</option>
-<option value="da" data-country="Denmark">Denmark — da</option>
-<option value="fr" data-country="Djibouti">Djibouti — fr</option>
-<option value="en" data-country="Dominica">Dominica — en</option>
-<option value="es" data-country="Dominican Republic">Dominican Republic — es</option>
-<option value="es" data-country="Ecuador">Ecuador — es</option>
-<option value="ar" data-country="Egypt">Egypt — ar</option>
-<option value="es" data-country="El Salvador">El Salvador — es</option>
-<option value="es" data-country="Equatorial Guinea">Equatorial Guinea — es</option>
-<option value="ti" data-country="Eritrea">Eritrea — ti</option>
-<option value="et" data-country="Estonia">Estonia — et</option>
-<option value="en" data-country="Eswatini">Eswatini — en</option>
-<option value="am" data-country="Ethiopia">Ethiopia — am</option>
-<option value="en" data-country="Fiji">Fiji — en</option>
-<option value="fi" data-country="Finland">Finland — fi</option>
-<option value="fr" data-country="France">France — fr</option>
-<option value="fr" data-country="Gabon">Gabon — fr</option>
-<option value="en" data-country="Gambia">Gambia — en</option>
-<option value="ka" data-country="Georgia">Georgia — ka</option>
-<option value="de" data-country="Germany">Germany — de</option>
-<option value="en" data-country="Ghana">Ghana — en</option>
-<option value="el" data-country="Greece">Greece — el</option>
-<option value="en" data-country="Grenada">Grenada — en</option>
-<option value="es" data-country="Guatemala">Guatemala — es</option>
-<option value="fr" data-country="Guinea">Guinea — fr</option>
-<option value="pt" data-country="Guinea-Bissau">Guinea-Bissau — pt</option>
-<option value="en" data-country="Guyana">Guyana — en</option>
-<option value="fr" data-country="Haiti">Haiti — fr</option>
-<option value="es" data-country="Honduras">Honduras — es</option>
-<option value="hu" data-country="Hungary">Hungary — hu</option>
-<option value="is" data-country="Iceland">Iceland — is</option>
-<option value="hi" data-country="India">India — hi</option>
-<option value="id" data-country="Indonesia">Indonesia — id</option>
-<option value="fa" data-country="Iran">Iran — fa</option>
-<option value="ar" data-country="Iraq">Iraq — ar</option>
-<option value="en" data-country="Ireland">Ireland — en</option>
-<option value="he" data-country="Israel">Israel — he</option>
-<option value="it" data-country="Italy">Italy — it</option>
-<option value="en" data-country="Jamaica">Jamaica — en</option>
-<option value="ja" data-country="Japan">Japan — ja</option>
-<option value="ar" data-country="Jordan">Jordan — ar</option>
-<option value="kk" data-country="Kazakhstan">Kazakhstan — kk</option>
-<option value="sw" data-country="Kenya">Kenya — sw</option>
-<option value="en" data-country="Kiribati">Kiribati — en</option>
-<option value="ar" data-country="Kuwait">Kuwait — ar</option>
-<option value="ky" data-country="Kyrgyzstan">Kyrgyzstan — ky</option>
-<option value="lo" data-country="Laos">Laos — lo</option>
-<option value="lv" data-country="Latvia">Latvia — lv</option>
-<option value="ar" data-country="Lebanon">Lebanon — ar</option>
-<option value="en" data-country="Lesotho">Lesotho — en</option>
-<option value="en" data-country="Liberia">Liberia — en</option>
-<option value="ar" data-country="Libya">Libya — ar</option>
-<option value="de" data-country="Liechtenstein">Liechtenstein — de</option>
-<option value="lt" data-country="Lithuania">Lithuania — lt</option>
-<option value="fr" data-country="Luxembourg">Luxembourg — fr</option>
-<option value="fr" data-country="Madagascar">Madagascar — fr</option>
-<option value="en" data-country="Malawi">Malawi — en</option>
-<option value="ms" data-country="Malaysia">Malaysia — ms</option>
-<option value="dv" data-country="Maldives">Maldives — dv</option>
-<option value="fr" data-country="Mali">Mali — fr</option>
-<option value="mt" data-country="Malta">Malta — mt</option>
-<option value="en" data-country="Marshall Islands">Marshall Islands — en</option>
-<option value="ar" data-country="Mauritania">Mauritania — ar</option>
-<option value="en" data-country="Mauritius">Mauritius — en</option>
-<option value="es" data-country="Mexico">Mexico — es</option>
-<option value="en" data-country="Micronesia">Micronesia — en</option>
-<option value="ro" data-country="Moldova">Moldova — ro</option>
-<option value="fr" data-country="Monaco">Monaco — fr</option>
-<option value="mn" data-country="Mongolia">Mongolia — mn</option>
-<option value="sr" data-country="Montenegro">Montenegro — sr</option>
-<option value="ar" data-country="Morocco">Morocco — ar</option>
-<option value="pt" data-country="Mozambique">Mozambique — pt</option>
-<option value="my" data-country="Myanmar">Myanmar — my</option>
-<option value="en" data-country="Namibia">Namibia — en</option>
-<option value="en" data-country="Nauru">Nauru — en</option>
-<option value="ne" data-country="Nepal">Nepal — ne</option>
-<option value="nl" data-country="Netherlands">Netherlands — nl</option>
-<option value="en" data-country="New Zealand">New Zealand — en</option>
-<option value="es" data-country="Nicaragua">Nicaragua — es</option>
-<option value="fr" data-country="Niger">Niger — fr</option>
-<option value="en" data-country="Nigeria">Nigeria — en</option>
-<option value="ko" data-country="North Korea">North Korea — ko</option>
-<option value="mk" data-country="North Macedonia">North Macedonia — mk</option>
-<option value="no" data-country="Norway">Norway — no</option>
-<option value="ar" data-country="Oman">Oman — ar</option>
-<option value="ur" data-country="Pakistan">Pakistan — ur</option>
-<option value="en" data-country="Palau">Palau — en</option>
-<option value="ar" data-country="Palestine">Palestine — ar</option>
-<option value="es" data-country="Panama">Panama — es</option>
-<option value="en" data-country="Papua New Guinea">Papua New Guinea — en</option>
-<option value="es" data-country="Paraguay">Paraguay — es</option>
-<option value="es" data-country="Peru">Peru — es</option>
-<option value="tl" data-country="Philippines">Philippines — tl</option>
-<option value="pl" data-country="Poland">Poland — pl</option>
-<option value="pt" data-country="Portugal">Portugal — pt</option>
-<option value="ar" data-country="Qatar">Qatar — ar</option>
-<option value="ro" data-country="Romania">Romania — ro</option>
-<option value="ru" data-country="Russia">Russia — ru</option>
-<option value="rw" data-country="Rwanda">Rwanda — rw</option>
-<option value="en" data-country="Saint Kitts and Nevis">Saint Kitts and Nevis — en</option>
-<option value="en" data-country="Saint Lucia">Saint Lucia — en</option>
-<option value="en" data-country="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines — en</option>
-<option value="sm" data-country="Samoa">Samoa — sm</option>
-<option value="it" data-country="San Marino">San Marino — it</option>
-<option value="pt" data-country="São Tomé and Príncipe">São Tomé and Príncipe — pt</option>
-<option value="ar" data-country="Saudi Arabia">Saudi Arabia — ar</option>
-<option value="fr" data-country="Senegal">Senegal — fr</option>
-<option value="sr" data-country="Serbia">Serbia — sr</option>
-<option value="fr" data-country="Seychelles">Seychelles — fr</option>
-<option value="en" data-country="Sierra Leone">Sierra Leone — en</option>
-<option value="en" data-country="Singapore">Singapore — en</option>
-<option value="sk" data-country="Slovakia">Slovakia — sk</option>
-<option value="sl" data-country="Slovenia">Slovenia — sl</option>
-<option value="en" data-country="Solomon Islands">Solomon Islands — en</option>
-<option value="so" data-country="Somalia">Somalia — so</option>
-<option value="en" data-country="South Africa">South Africa — en</option>
-<option value="ko" data-country="South Korea">South Korea — ko</option>
-<option value="en" data-country="South Sudan">South Sudan — en</option>
-<option value="es" data-country="Spain">Spain — es</option>
-<option value="si" data-country="Sri Lanka">Sri Lanka — si</option>
-<option value="ar" data-country="Sudan">Sudan — ar</option>
-<option value="nl" data-country="Suriname">Suriname — nl</option>
-<option value="sv" data-country="Sweden">Sweden — sv</option>
-<option value="de" data-country="Switzerland">Switzerland — de</option>
-<option value="ar" data-country="Syria">Syria — ar</option>
-<option value="zh-TW" data-country="Taiwan">Taiwan — zh-TW</option>
-<option value="tg" data-country="Tajikistan">Tajikistan — tg</option>
-<option value="sw" data-country="Tanzania">Tanzania — sw</option>
-<option value="th" data-country="Thailand">Thailand — th</option>
-<option value="pt" data-country="Timor-Leste">Timor-Leste — pt</option>
-<option value="fr" data-country="Togo">Togo — fr</option>
-<option value="to" data-country="Tonga">Tonga — to</option>
-<option value="en" data-country="Trinidad and Tobago">Trinidad and Tobago — en</option>
-<option value="ar" data-country="Tunisia">Tunisia — ar</option>
-<option value="tr" data-country="Türkiye">Türkiye — tr</option>
-<option value="tk" data-country="Turkmenistan">Turkmenistan — tk</option>
-<option value="en" data-country="Tuvalu">Tuvalu — en</option>
-<option value="en" data-country="Uganda">Uganda — en</option>
-<option value="uk" data-country="Ukraine">Ukraine — uk</option>
-<option value="ar" data-country="United Arab Emirates">United Arab Emirates — ar</option>
-<option value="en" data-country="United Kingdom">United Kingdom — en</option>
-<option value="en" data-country="United States">United States — en</option>
-<option value="es" data-country="Uruguay">Uruguay — es</option>
-<option value="uz" data-country="Uzbekistan">Uzbekistan — uz</option>
-<option value="en" data-country="Vanuatu">Vanuatu — en</option>
-<option value="it" data-country="Vatican City">Vatican City — it</option>
-<option value="es" data-country="Venezuela">Venezuela — es</option>
-<option value="vi" data-country="Vietnam">Vietnam — vi</option>
-<option value="ar" data-country="Yemen">Yemen — ar</option>
-<option value="en" data-country="Zambia">Zambia — en</option>
-<option value="en" data-country="Zimbabwe">Zimbabwe — en</option>
-<option value="sq" data-country="Kosovo">Kosovo — sq</option>
-</select></div><nav id="nav" class="hidden">
+<header><div class="brand">EP <span>SONG</span></div><nav id="nav" class="hidden">
 <button class="navbtn active" data-page="discover">Discover</button><button class="navbtn" data-page="community">Community</button><button class="navbtn" data-page="profile">My profile</button><button class="navbtn" data-page="upload">Upload</button><button class="navbtn" data-page="support">Support</button><button class="secondary" id="logout">Log out</button></nav></header>
 <section id="auth">
 <div class="panel" style="max-width:440px;margin:7vh auto"><div class="eyebrow">Music & community</div><h1 id="authHeading">Welcome to EP SONGS</h1><p class="muted">Enter your email address to continue to music and community.</p>
@@ -234,7 +57,7 @@ a{color:#f2ce7e}
 <button id="enterSite" type="button" style="width:100%">ENTER EP SONGS</button><p id="authStatus" class="status" aria-live="polite"></p><p class="small muted">Email-only entry. No password is required.</p></div>
 </section>
 <main id="app" class="hidden">
-<section id="discoverPage"><div class="hero"><div class="eyebrow">Find your next favourite sound</div><h1>Your music.<br>Your community.</h1><p class="muted">Discover music from independent artists and share your own creative work.</p><div class="subscriber-banner" role="status" aria-label="9 million plus active subscribers"><span class="live-dot" aria-hidden="true"></span><span class="subscriber-number">9M+</span><span class="subscriber-label">ACTIVE SUBSCRIBERS</span></div><button onclick="go('community')">Explore the community</button></div><div class="section">
+<section id="discoverPage"><div class="hero"><div class="eyebrow">Find your next favourite sound</div><h1>Your music.<br>Your community.</h1><p class="muted">Discover music from independent artists and share your own creative work.</p><div class="subscriber-banner" role="status" aria-label="9 million plus active subscribers"><span class="live-dot" aria-hidden="true"></span><span class="subscriber-number">9M+</span><span class="subscriber-label">ACTIVE SUBSCRIBERS</span></div><button onclick="go('community')">Explore the community</button></div><div class="section plan-highlight"><div class="eyebrow">Listening membership</div><h2>$50 / week</h2><p class="muted">Choose one or more weeks. Four weeks (monthly period) is $200. Subscription requests are sent to support for confirmation; this page does not charge your card automatically.</p></div><div class="section">
 <div class="eyebrow">Listen and discover</div><h2>Music library</h2>
 <p class="muted small">Explore more than 10,000 catalog listings. Official recordings become playable when licensed music is connected.</p>
 <div class="panel" style="margin:14px 0">
@@ -255,7 +78,7 @@ a{color:#f2ce7e}
 <section id="uploadPage" class="hidden"><div class="eyebrow">Creator studio</div><h1>Upload your work</h1><div id="lockedUpload" class="panel"><h2>Creator Upload Membership</h2><p class="muted">This is separate from listening subscriptions. An active creator membership is required only to upload songs and publish photo posts.</p><h2>$200 / year</h2><p class="muted">Listening subscriptions are selected separately from each song’s Listen button.</p><button id="subscribe">Continue · $200 creator membership</button><p class="small muted">Payment is handled by the connected payment provider. Your membership activates only after payment confirmation.</p></div>
 <div id="uploadForms" class="hidden"><div class="panel"><h2>Upload a song</h2><div class="field"><label>Song title</label><input id="songTitle" maxlength="100"></div><div class="field"><label>Artist name</label><input id="artistName" maxlength="100"></div><div class="field"><label>Audio file (MP3, WAV, M4A)</label><input id="audioFile" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/x-m4a"></div><button id="uploadSong">Upload song</button><p id="songStatus" class="status"></p></div>
 <div class="panel" style="margin-top:14px"><h2>Create a photo post</h2><div class="field"><label>Caption</label><textarea id="postCaption" maxlength="1000"></textarea></div><div class="field"><label>Photo</label><input id="postFile" type="file" accept="image/jpeg,image/png,image/webp"></div><button id="publishPost">Publish post</button><p id="postStatus" class="status"></p></div></div></section>
-<section id="supportPage" class="hidden"><div class="eyebrow">Help centre</div><h1>Customer support</h1><div class="panel"><p id="checkoutSupportNote" class="muted">For account, billing, music or safety questions, contact EP SONG support.</p><div class="field"><label for="supportName">Your name</label><input id="supportName" maxlength="80" placeholder="Your name"></div><div class="field"><label for="supportEmail">Reply email</label><input id="supportEmail" type="email" maxlength="120" placeholder="you@example.com"></div><div class="field"><label for="supportMessage">Message</label><textarea id="supportMessage" maxlength="2000" placeholder="Tell us how we can help..."></textarea></div><button id="sendSupport">Send to customer support</button><p id="supportStatus" class="status"></p><p class="small muted">Your email app will open with the message prepared for customersupport1602@gmail.com. Review and send it there. Never include passwords or full payment-card details.</p></div></section>
+<section id="supportPage" class="hidden"><div class="eyebrow">Help centre</div><h1>Customer support</h1><div class="panel"><p id="checkoutSupportNote" class="muted">For account, billing, music or safety questions, contact EP SONG support.</p><div class="field"><label for="supportName">Your name</label><input id="supportName" maxlength="80" placeholder="Your name"></div><div class="field"><label for="supportEmail">Reply email</label><input id="supportEmail" type="email" maxlength="120" placeholder="you@example.com"></div><div class="field"><label for="supportMessage">Message</label><textarea id="supportMessage" maxlength="2000" placeholder="Tell us how we can help..."></textarea></div><div class="field"><label for="giftReceipt">Gift-card receipt / proof of purchase (optional)</label><input id="giftReceipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="small muted">Upload a receipt image or PDF only. Do not upload gift-card PINs, redemption codes, or photos showing the full code.</p><p id="giftReceiptName" class="small muted" aria-live="polite">No receipt selected.</p></div><button id="sendSupport">Prepare support email</button><p id="supportStatus" class="status"></p><p class="small muted">Your email app will open with the message prepared for customersupport1602@gmail.com. The selected receipt stays on this device and is NOT attached automatically. A secure upload service must be connected before receipts can be transmitted. Never include passwords, gift-card PINs, or full payment-card details.</p></div></section>
 </main><footer>EP SONG · Music discovery and creator community. Upload only music and images you own or have permission to share.</footer>
 </div>
 <script>
@@ -274,6 +97,8 @@ function status(id,msg){$(id).textContent=msg}
 const previewMode=true;
 const styles=["Pop","R&B","Afro-fusion","Electronic","Acoustic","Hip-hop","Indie"];
 const titleWords=["Afterglow","Blue Sky","City Lights","Daydream","Echoes","Evergreen","Falling Stars","Golden Hour","Heartbeat","Into The Night","Just Breathe","Kindred","Lost & Found","Moonlight","New Roads","Open Roads","Paper Planes","Quiet Places","Runaway","Silver Lining","Starlight","The Journey","Unwritten","Velvet Sky","Wildflower"];
+const koreanTitleWords=["잔광","푸른 하늘","도시의 불빛","백일몽","메아리","상록수","별똥별","골든 아워","심장 박동","밤 속으로","그냥 숨 쉬어","소중한 인연","잃어버린 것과 찾은 것","달빛","새로운 길","열린 길","종이비행기","고요한 곳","도망","희망의 빛","별빛","여정","미완성","벨벳 하늘","야생화"];
+function displaySongTitle(title){const i=titleWords.findIndex(t=>title===t||title.startsWith(t+" "));return i<0?title+" · 한국어 제목":title+" · "+koreanTitleWords[i];}
 // Real Korean music acts are included alongside clearly fictional catalogue-stage names.
 const koreanArtists=["Kim Lee","Jungkook","Jimin","Jin","RM","SUGA","j-hope","V","BTS","BLACKPINK","Jisoo","Jennie","Rosé","Lisa","IU","Taeyeon","Baekhyun","Kai","D.O.","Chen","Chanyeol","Sehun","Suho","Red Velvet","Wendy","Seulgi","Joy","Yeri","TWICE","Nayeon","Jeongyeon","Momo","Sana","Jihyo","Mina","Dahyun","Chaeyoung","Tzuyu","Stray Kids","Bang Chan","Lee Know","Changbin","Hyunjin","Han","Felix","Seungmin","I.N","ATEEZ","Hongjoong","Seonghwa","Yunho","Yeosang","San","Mingi","Wooyoung","Jongho","SEVENTEEN","S.Coups","Jeonghan","Joshua","Jun","Hoshi","Wonwoo","Woozi","DK","Mingyu","The8","Seungkwan","Vernon","Dino","TXT","Soobin","Yeonjun","Beomgyu","Taehyun","Huening Kai","ENHYPEN","Jungwon","Heeseung","Jay","Jake","Sunghoon","Sunoo","Ni-ki","NewJeans","Minji","Hanni","Danielle","Haerin","Hyein","IVE","An Yujin","Gaeul","Rei","Jang Wonyoung","Liz","Leeseo","LE SSERAFIM","Kim Chaewon","Sakura","Huh Yunjin","Kazuha","Hong Eunchae","aespa","Karina","Giselle","Winter","Ningning","NCT 127","NCT DREAM","WayV","RIIZE","ZEROBASEONE","BOYNEXTDOOR","TWS","DAY6","Young K","Wonpil","Sungjin","Dowoon","SHINee","Onew","Key","Minho","Taemin","Girls' Generation","Hyoyeon","Yuri","Sooyoung","Seohyun","2NE1","CL","AKMU","Lee Suhyun","Zico","Jay Park","Crush","DEAN","Heize","BIBI","Zion.T","Paul Kim","10cm","G-Dragon","Taeyang","Daesung","Psy","Rain","BoA","Sunmi","Chungha","HyunA","Hwasa","Solar","Wheein","Moonbyul","Mamamoo","Oh My Girl","Apink","STAYC","KISS OF LIFE","NMIXX","ITZY","EXID","fromis_9","Kep1er","LOONA","ARTMS","Dreamcatcher","The Boyz","MONSTA X","P1Harmony","TREASURE","iKON","WINNER","BTOB","Highlight","Infinite","B.A.P","TVXQ","Super Junior","2PM","2AM","FTISLAND","CNBLUE","Epik High","Jannabi","HYUKOH","N.Flying","Xdinary Heroes","QWER","AKMU","Lee Hi","Younha","Ailee","K.Will","Gummy","Kim Bum Soo","Baek Ji Young","Lim Young Woong","Lee Mujin","Hwang Chi Yeul","Forestella","LUCY","ONEWE","The Rose","Bolbbalgan4","Urban Zakapa","Davichi","MeloMance","Jukjae","Car the garden","Colde","Sam Kim","Eric Nam","Keshi"];
 const surnames=["Kim","Lee","Park","Choi","Jung","Kang","Cho","Yoon","Jang","Lim","Han","Shin","Seo","Kwon","Hwang","Song","Ahn","Jeon","Hong","Oh"];
@@ -293,23 +118,25 @@ let songPage=0;
 const pageSize=50;
 let currentSongList=catalog;
 function weeklySubscriptionPrice(weeks){
-  return Math.max(1, Number(weeks) || 1) * 100;
+  return Math.max(1, Number(weeks) || 1) * 50;
 }
 function subscriptionDuration(weeks){return weeks===1?"1 week":`${weeks} weeks`;}
+const availableCountries=["Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Republic)", "Costa Rica", "Côte d’Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "São Tomé and Príncipe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Türkiye", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe", "Kosovo"];
+const countryOptions=availableCountries.map(c=>`<option value="${c.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}">${c}</option>`).join("");
 function requestMarkup(song){
   const options=Array.from({length:52},(_,i)=>{
     const weeks=i+1, amount=weeklySubscriptionPrice(weeks);
-    return `<option value="${weeks}"${weeks===1?" selected":""}>${subscriptionDuration(weeks)} — $${amount.toLocaleString("en-US")}</option>`;
+    const label=weeks===4?"4 weeks · Monthly":subscriptionDuration(weeks);
+    return `<option value="${weeks}"${weeks===1?" selected":""}>${label} — $${amount.toLocaleString("en-US")}</option>`;
   }).join("");
   return `<div class="request-panel" data-subscription-panel="${song.id}">
     <label for="country-${song.id}">Select your country before contacting support</label>
     <select id="country-${song.id}" data-country="${song.id}" required style="width:100%;margin:7px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:12px">
-      <option value="">Choose your country</option>
-      <option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>New Zealand</option><option>India</option><option>Indonesia</option><option>Japan</option><option>South Korea</option><option>Singapore</option><option>Malaysia</option><option>Philippines</option><option>Thailand</option><option>Vietnam</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Egypt</option><option>Morocco</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Turkey</option><option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>Portugal</option><option>Netherlands</option><option>Belgium</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Switzerland</option><option>Ireland</option><option>Poland</option><option>Ukraine</option><option>Brazil</option><option>Mexico</option><option>Argentina</option><option>Chile</option><option>Colombia</option><option>Jamaica</option><option>Other</option>
+      <option value="">Choose your country</option>${countryOptions}
     </select>
     <label>Choose your listening subscription</label>
     <div class="request-bar"><select aria-label="Choose listening subscription duration" data-amount="${song.id}">${options}</select><button type="button" data-request="${song.id}">Contact support</button></div>
-    <p class="duration-note" data-duration="${song.id}">Subscription duration: 1 week · Price: $100</p>
+    <p class="duration-note" data-duration="${song.id}">Subscription duration: 1 week · Price: $50</p>
     <label style="display:block;margin-top:9px">Message description</label><textarea data-description="${song.id}" rows="2" placeholder="Write your message to customer support..."></textarea>
   </div>`;
 }
@@ -358,7 +185,7 @@ function renderSongs(){
     const card=document.createElement("article");
     card.className="card song-card";
     card.innerHTML=`<div class="cover" style="--cover:${coverGradients[(song.id*5)%coverGradients.length]}"><span class="cover-face">${coverFaces[(song.id*3)%coverFaces.length]}</span><small>EP SONG · K-MUSIC</small></div><h3></h3><p class="song-meta"></p><p class="small muted">Catalog listing · ${song.genre}</p><button class="secondary" type="button">Listen</button>${requestMarkup(song)}`;
-    card.querySelector("h3").textContent=song.title;
+    card.querySelector("h3").textContent=displaySongTitle(song.title);
     card.querySelector(".song-meta").textContent=song.artist;
     card.querySelector("button.secondary").onclick=()=>{const panel=card.querySelector(".request-panel");panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"nearest"});};
     const amountSelect=card.querySelector("select[data-amount]");
@@ -383,14 +210,14 @@ function renderPreview(){
   $("posts").innerHTML="";
   previewPosts.forEach(p=>{const card=document.createElement("article");card.className="card";card.innerHTML=`<div class="cover">✦</div><h3></h3><p class="muted"></p>`;card.querySelector("h3").textContent=p.name;card.querySelector("p").textContent=p.caption;$("posts").appendChild(card)});
 }
-function enterPreview(email){user={email};$("myEmail").textContent=email;$("membership").textContent="Free member · Listening and browsing enabled";$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");$("localeTools").classList.remove("hidden");const saved=JSON.parse(localStorage.getItem("epsong-profile")||"{}");$("displayName").value=saved.displayName||"";$("bio").value=saved.bio||"";renderPreview();go("discover");}
+function enterPreview(email){user={email};$("myEmail").textContent=email;$("membership").textContent="Free member · Listening and browsing enabled";$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");const saved=JSON.parse(localStorage.getItem("epsong-profile")||"{}");$("displayName").value=saved.displayName||"";$("bio").value=saved.bio||"";renderPreview();go("discover");}
 function go(page){["discover","community","profile","upload","support"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="community")loadPosts();if(page==="discover")loadSongs();if(page==="profile")loadProfile();if(page==="upload")checkMembership();window.scrollTo({top:0,behavior:"smooth"})}
 window.go=go;document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.page));
 $("songSearch").addEventListener("input",()=>{songPage=0;renderSongs()});
 $("songGenre").addEventListener("change",()=>{songPage=0;renderSongs()});
 $("prevSongs").onclick=()=>{songPage=Math.max(0,songPage-1);renderSongs()};
 $("nextSongs").onclick=()=>{songPage++;renderSongs()};
-function showSignedIn(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");$("localeTools").classList.remove("hidden");$("localeTools").classList.remove("hidden");$("myEmail").textContent=user.email;go("discover");loadProfile(); }
+function showSignedIn(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");$("myEmail").textContent=user.email;go("discover");loadProfile(); }
 async function init(){
   renderPreview();
 }
@@ -405,13 +232,14 @@ function enterWithEmail(){
 $("enterSite").onclick=enterWithEmail;
 $("email").addEventListener("keydown",event=>{if(event.key==="Enter")enterWithEmail()});
 $("logout").onclick=()=>{if(audio){audio.pause();audio=null}user=null;$("app").classList.add("hidden");$("nav").classList.add("hidden");$("auth").classList.remove("hidden");$("email").value="";status("authStatus","")};
-async function loadSongs(){if(!sb)return;const {data,error}=await sb.from("songs").select("id,title,artist_name,storage_path,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);if(error){$("songs").textContent=error.message;return}$("songs").innerHTML="";for(const s of data){const song={id:s.id,title:s.title,artist:s.artist_name||"Independent artist"};const card=document.createElement("article");card.className="card song-card";card.innerHTML=`<div class="cover" style="--cover:${coverGradients[(song.id*5)%coverGradients.length]}"><span class="cover-face">${coverFaces[(song.id*3)%coverFaces.length]}</span><small>EP SONG · K-MUSIC</small></div><h3></h3><p class="muted"></p><button class="secondary" type="button">Listen</button>${requestMarkup(song)}`;card.querySelector("h3").textContent=song.title;card.querySelector("p").textContent=song.artist;card.querySelector("button.secondary").onclick=()=>{const panel=card.querySelector(".request-panel");panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"nearest"});};const amountSelect=card.querySelector("select[data-amount]");amountSelect.addEventListener("change",()=>updateDuration(card));updateDuration(card);card.querySelector("[data-request]").onclick=()=>sendSongRequest(song,Number(amountSelect.value),card.querySelector("[data-description]").value.trim(),card.querySelector("select[data-country]").value);$("songs").appendChild(card)}}
+async function loadSongs(){if(!sb)return;const {data,error}=await sb.from("songs").select("id,title,artist_name,storage_path,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);if(error){$("songs").textContent=error.message;return}$("songs").innerHTML="";for(const s of data){const song={id:s.id,title:s.title,artist:s.artist_name||"Independent artist"};const card=document.createElement("article");card.className="card song-card";card.innerHTML=`<div class="cover" style="--cover:${coverGradients[(song.id*5)%coverGradients.length]}"><span class="cover-face">${coverFaces[(song.id*3)%coverFaces.length]}</span><small>EP SONG · K-MUSIC</small></div><h3></h3><p class="muted"></p><button class="secondary" type="button">Listen</button>${requestMarkup(song)}`;card.querySelector("h3").textContent=displaySongTitle(song.title);card.querySelector("p").textContent=song.artist;card.querySelector("button.secondary").onclick=()=>{const panel=card.querySelector(".request-panel");panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"nearest"});};const amountSelect=card.querySelector("select[data-amount]");amountSelect.addEventListener("change",()=>updateDuration(card));updateDuration(card);card.querySelector("[data-request]").onclick=()=>sendSongRequest(song,Number(amountSelect.value),card.querySelector("[data-description]").value.trim(),card.querySelector("select[data-country]").value);$("songs").appendChild(card)}}
 async function loadPosts(){if(!sb)return;const {data,error}=await sb.from("posts").select("id,caption,image_path,created_at,profiles(display_name,avatar_path)").order("created_at",{ascending:false}).limit(30);if(error){$("posts").textContent=error.message;return}$("posts").innerHTML="";for(const p of data){const card=document.createElement("article");card.className="card";const who=p.profiles?.display_name||"EP SONG member";const {data:asset}=await sb.storage.from("posts").createSignedUrl(p.image_path,3600);card.innerHTML=`<h3></h3><p class="muted"></p><img class="postimg" alt="Community post photo">`;card.querySelector("h3").textContent=who;card.querySelector("p").textContent=p.caption||"";card.querySelector("img").src=asset?.signedUrl||"";$("posts").appendChild(card)}}
 async function loadProfile(){if(!sb||!user)return;let {data}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();profile=data;if(!data){const {data:created}=await sb.from("profiles").insert({id:user.id}).select().single();profile=created} $("displayName").value=profile?.display_name||"";$("bio").value=profile?.bio||"";$("membership").textContent=profile?.subscription_status==="active"&&profile?.subscription_expires_at&&new Date(profile.subscription_expires_at)>new Date()?"Creator membership active until "+new Date(profile.subscription_expires_at).toLocaleDateString():"Free member · Listening and browsing enabled";$("myAvatar").src=profile?.avatar_path?(await sb.storage.from("avatars").createSignedUrl(profile.avatar_path,3600)).data?.signedUrl:"";}
 async function hasActiveMembership(){const {data}=await sb.from("profiles").select("subscription_status,subscription_expires_at").eq("id",user.id).single();return data?.subscription_status==="active"&&data.subscription_expires_at&&new Date(data.subscription_expires_at)>new Date()}
 async function checkMembership(){if(previewMode){$("lockedUpload").classList.remove("hidden");$("uploadForms").classList.add("hidden");return}if(!sb||!user)return;const active=await hasActiveMembership();$("lockedUpload").classList.toggle("hidden",active);$("uploadForms").classList.toggle("hidden",!active)}
 $("subscribe").onclick=()=>{if(!user){alert("Please sign in before continuing.");return}$("checkoutSupportNote").textContent="Your separate $200 annual creator upload membership request is ready. Listening subscriptions are selected from the Listen button on each song.";const displayName=$("displayName")?.value?.trim()||"";const replyEmail=user?.email||"";$("supportName").value=displayName;$("supportEmail").value=replyEmail;$("supportMessage").value="Hello EP SONG Support,\\n\\nI would like to ask about the separate $200 annual Creator Upload Membership so I can upload songs and publish photo posts. Please contact me with the next steps.\\n\\nThank you." ;go("support");$("supportMessage").focus()};
-$("sendSupport").onclick=()=>{const name=$("supportName").value.trim(),email=$("supportEmail").value.trim(),message=$("supportMessage").value.trim();if(!message){status("supportStatus","Please write a message first.");return}const subject=encodeURIComponent("EP SONG customer support request");const body=encodeURIComponent(`Name: ${name||"Not provided"}\nReply email: ${email||"Not provided"}\n\n${message}`);status("supportStatus","Opening your email app. Review the message and press Send.");location.href=`mailto:customersupport1602@gmail.com?subject=${subject}&body=${body}`};
+$("giftReceipt").addEventListener("change",()=>{const f=$("giftReceipt").files[0];$("giftReceiptName").textContent=f?`Selected: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB) · not uploaded`:"No receipt selected.";if(f&&f.size>10*1024*1024){alert("Please choose a file smaller than 10 MB.");$("giftReceipt").value="";$("giftReceiptName").textContent="No receipt selected.";}});
+$("sendSupport").onclick=()=>{const name=$("supportName").value.trim(),email=$("supportEmail").value.trim(),message=$("supportMessage").value.trim();if(!message){status("supportStatus","Please write a message first.");return}const subject=encodeURIComponent("EP SONG customer support request");const receipt=$("giftReceipt").files[0];const receiptNote=receipt?`\n\nReceipt selected on this device: ${receipt.name} (not attached; secure upload is not connected yet).`:"";const body=encodeURIComponent(`Name: ${name||"Not provided"}\nReply email: ${email||"Not provided"}\n\n${message}${receiptNote}`);status("supportStatus",receipt?"Opening your email app. The receipt is not attached; please wait until secure upload is enabled before sending proof of purchase.":"Opening your email app. Review the message and press Send.");location.href=`mailto:customersupport1602@gmail.com?subject=${subject}&body=${body}`};
 if(new URLSearchParams(location.search).get("subscription")==="success"){ $("checkoutSupportNote").textContent="Checkout returned successfully. Please send support your account email so the team can verify your membership status."; $("supportMessage").value="I have completed the EP SONG creator upload membership checkout. Please verify my membership and help me activate creator upload access."; setTimeout(()=>{if(user)go("support")},700)}
 $("saveProfile").onclick=async()=>{if(previewMode){localStorage.setItem("epsong-profile",JSON.stringify({displayName:$("displayName").value.trim(),bio:$("bio").value.trim()}));status("profileStatus","Profile saved on this device.");return}if(!sb||!user)return;let avatar_path=profile?.avatar_path;const f=$("avatarFile").files[0];if(f){if(f.size>5*1024*1024){status("profileStatus","Image must be 5 MB or smaller.");return}avatar_path=user.id+"/"+crypto.randomUUID()+"-"+f.name;const {error}=await sb.storage.from("avatars").upload(avatar_path,f,{upsert:false});if(error){status("profileStatus",error.message);return}}const {error}=await sb.from("profiles").upsert({id:user.id,display_name:$("displayName").value.trim(),bio:$("bio").value.trim(),avatar_path});status("profileStatus",error?.message||"Profile saved.");loadProfile()};
 $("uploadSong").onclick=async()=>{if(!(await hasActiveMembership())){checkMembership();return}const f=$("audioFile").files[0],title=$("songTitle").value.trim();if(!f||!title){status("songStatus","Add a title and choose an audio file.");return}if(f.size>50*1024*1024){status("songStatus","Audio file must be 50 MB or smaller.");return}const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;status("songStatus","Uploading…");const up=await sb.storage.from("songs").upload(path,f,{upsert:false});if(up.error){status("songStatus",up.error.message);return}const {error}=await sb.from("songs").insert({user_id:user.id,title,artist_name:$("artistName").value.trim(),storage_path:path,approved:false});status("songStatus",error?.message||"Song uploaded and submitted for review. It will appear after admin approval.")};
@@ -420,61 +248,5 @@ init();
 </script>
 
 
-
-<div id="google_translate_element" style="display:none" aria-hidden="true"></div>
-<script>
-(function(){
-  const countrySelect=document.getElementById("countryLanguage");
-  if(!countrySelect)return;
-  let translateReady=false;
-  function setGoogleLanguage(language){
-    if(!language || language==="en") {
-      document.cookie="googtrans=/en/en;path=/";
-      document.cookie="googtrans=/en/en;path=/;domain="+location.hostname;
-      location.reload();
-      return;
-    }
-    document.cookie="googtrans=/en/"+language+";path=/";
-    document.cookie="googtrans=/en/"+language+";path=/;domain="+location.hostname;
-    if(translateReady){
-      const combo=document.querySelector(".goog-te-combo");
-      if(combo){combo.value=language;combo.dispatchEvent(new Event("change"));}
-      else location.reload();
-    } else {
-      location.reload();
-    }
-    try{localStorage.setItem("epsong-country-language",language)}catch(e){}
-  }
-  countrySelect.addEventListener("change",()=>{
-    const language=countrySelect.value;
-    if(!language){return;}
-    try{localStorage.setItem("epsong-country-language",language)}catch(e){}
-    setGoogleLanguage(language);
-  });
-  window.googleTranslateElementInit=function(){
-    new google.translate.TranslateElement({
-      pageLanguage:"en",
-      includedLanguages:"af,sq,am,ar,hy,az,eu,be,bn,bs,bg,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,en,eo,et,tl,fi,fr,fy,gl,ka,de,el,gu,ht,ha,haw,he,hi,hmn,hu,is,ig,id,ga,it,ja,jw,kn,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,ml,mt,mi,mr,mn,my,ne,no,ny,or,ps,fa,pl,pt,pa,ro,ru,sm,gd,sr,st,sn,sd,si,sk,sl,so,es,su,sw,sv,tg,ta,tt,te,th,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu",
-      layout:google.translate.TranslateElement.InlineLayout.SIMPLE,
-      autoDisplay:false
-    },"google_translate_element");
-    translateReady=true;
-    let saved="";
-    try{saved=localStorage.getItem("epsong-country-language")||""}catch(e){}
-    if(saved && saved!=="en"){
-      const combo=document.querySelector(".goog-te-combo");
-      if(combo){combo.value=saved;combo.dispatchEvent(new Event("change"));}
-    }
-  };
-  const script=document.createElement("script");
-  script.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-  script.async=true;
-  document.head.appendChild(script);
-  try{
-    const saved=localStorage.getItem("epsong-country-language");
-    if(saved){countrySelect.value=saved;}
-  }catch(e){}
-})();
-</script>
 
 </body></html>
