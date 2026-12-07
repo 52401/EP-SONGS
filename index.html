@@ -102,12 +102,14 @@ footer{border-color:#28282e}
 /* Configure these two public Supabase project values before deployment.
    The anon key is designed for browser use; protect data with the included RLS policies.
    Never put a service-role key or Stripe secret in this file. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://fvinouppsbirpgfcujkj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_JlVxxUGNPVo3aJPGbi_cbw_gUgU0fa2";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 // This requested version uses an email-only entry screen and local preview mode.
 // It does not verify email ownership or create a secure authenticated account.
-const sb = null;
+const sb = const sb = configured && window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 let user=null, profile=null, audio=null;
 const $=id=>document.getElementById(id);
 function status(id,msg){$(id).textContent=msg}
