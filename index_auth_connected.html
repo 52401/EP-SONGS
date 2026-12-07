@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505"><title>EP SONGS — Music & Community</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#090b16;--panel:#151827;--panel2:#20243a;--line:#4a3d2b;--text:#fff9eb;--muted:#c4bdad;--purple:#d6a84f;--pink:#f0c96d;--gold:#f2c66d;--gold-deep:#9c6b22;--teal:#39d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#261b42 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:white;background:linear-gradient(110deg,var(--purple),var(--pink))}button.secondary{background:#29263a;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1100px;margin:auto;padding:20px}.hidden{display:none!important}header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:12px 0 22px}.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand span{color:var(--pink)}nav{display:flex;gap:8px;flex-wrap:wrap}.navbtn{background:transparent;color:var(--muted)}.navbtn.active{background:#29243d;color:white}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.hero{padding:36px;border:1px solid #403255;border-radius:23px;background:linear-gradient(120deg,#241a3d,#171522 65%,#312044)}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:10px 0}.muted{color:var(--muted)}.eyebrow{color:#d0b8ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.section{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}label{font-size:13px;color:#d6d1e4}input,textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:12px}textarea{min-height:90px}.cover{height:150px;border-radius:12px;display:grid;place-items:center;font-size:58px;background:var(--cover,linear-gradient(135deg,#49306d,#b15e9f));margin-bottom:12px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;inset:auto -12px -30px auto;width:105px;height:105px;border-radius:50%;background:#ffffff18}.cover-face{filter:drop-shadow(0 4px 8px #0008);z-index:1}.cover small{position:absolute;left:10px;bottom:8px;font-size:10px;letter-spacing:1px;color:#fff;background:#0005;padding:4px 7px;border-radius:20px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.postimg{width:100%;max-height:380px;object-fit:cover;border-radius:12px}.notice{padding:12px;border-radius:12px;background:#292113;border:1px solid #655033;color:#f4d9a3;font-size:13px;margin:12px 0}.status{font-size:13px;color:#cbbcff;white-space:pre-wrap}.small{font-size:12px}.profilepic{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#39304e}.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.catalog-tools input{flex:2;min-width:180px}.catalog-tools select{flex:1;min-width:130px;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:12px}.song-card{display:flex;flex-direction:column;gap:8px}.song-meta{font-size:12px;color:var(--muted)}.request-bar{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.request-bar select{min-width:0;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:10px}.request-bar button{padding:10px 12px}.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0}.artist-chip{display:inline-flex;padding:9px 12px;border-radius:999px;background:#29243d;border:1px solid var(--line);margin:4px;color:#e7dcff;font-size:13px}.request-panel{display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#10101b}.request-panel.open{display:block}.duration-note{font-size:13px;color:#d8c8ff;margin:8px 0 0}@media(max-width:460px){.request-bar{grid-template-columns:1fr}.request-bar button{width:100%}}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:30px}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{padding:24px}}@media(max-width:460px){.grid{grid-template-columns:1fr}.wrap{padding:14px}}
+
+/* EP SONG signature: midnight, champagne gold and emerald */
+body{background:radial-gradient(ellipse at 82% 0%,rgba(166,112,35,.22),transparent 34%),radial-gradient(ellipse at 0% 55%,rgba(29,111,101,.15),transparent 35%),linear-gradient(145deg,#090b16,#111326 55%,#171326);color:var(--text)}
+.brand span{color:var(--gold);text-shadow:0 0 22px rgba(242,198,109,.22)}
+button{background:linear-gradient(115deg,#a87325,#f2d58a 52%,#bd8736);color:#17120a;box-shadow:0 5px 18px rgba(183,132,49,.16)}
+button.secondary,.navbtn.active{background:linear-gradient(120deg,#30291e,#24283a);border:1px solid rgba(242,198,109,.42);color:#ffe7ae}
+.panel,.card{border-color:rgba(217,176,99,.22);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.hero{border:1px solid rgba(242,198,109,.48);background:linear-gradient(120deg,rgba(79,55,27,.82),rgba(24,28,44,.96) 58%,rgba(26,47,52,.8));box-shadow:inset 0 1px 0 rgba(255,231,174,.13),0 16px 38px rgba(0,0,0,.2)}
+.eyebrow{color:#e7bd6b}
+input,textarea,select{background:#101525!important;border-color:#55452d!important;color:#fff7e5!important}
+a{color:#f2ce7e}
+.subscriber-banner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:22px 0 10px;padding:17px 28px;border:2px solid #287c56;border-radius:999px;background:linear-gradient(105deg,#062b20,#09271f 70%,#0c3025);box-shadow:inset 0 0 24px rgba(32,190,112,.08),0 0 0 1px rgba(65,220,142,.08);color:#f4fff8}
+.subscriber-banner .live-dot{width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#27d47c;box-shadow:0 0 16px rgba(39,212,124,.85)}
+.subscriber-banner .subscriber-number{font-size:clamp(25px,4vw,39px);font-weight:950;letter-spacing:.2px;color:#39df91;line-height:1}
+.subscriber-banner .subscriber-label{font-size:clamp(17px,2.7vw,27px);font-weight:900;letter-spacing:.5px}
+.subscriber-note{max-width:680px}
+@media(max-width:560px){.subscriber-banner{gap:11px;padding:14px 18px}.subscriber-banner .live-dot{width:13px;height:13px;flex-basis:13px}}
+
+
+/* Apple Music-inspired EP SONG refresh */
+:root{--bg:#050505;--panel:#111114;--panel2:#1b1b20;--line:#303036;--text:#f7f7f8;--muted:#a5a5ad;--purple:#fa233b;--pink:#ff5265;--gold:#ff334b;--gold-deep:#a3152b;--teal:#37d67a}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(250,35,59,.16),transparent 36%),#050505;color:#f7f7f8}
+.brand span{color:#fa233b;text-shadow:0 0 24px #fa233b44}
+button{background:#fa233b;color:white;box-shadow:none;border-radius:999px}
+button:hover{background:#d91d32}
+button.secondary,.navbtn.active{background:#242428;border:1px solid #44444b;color:#fff}
+.navbtn{color:#b5b5bc}
+.panel,.card{background:#111114;border:1px solid #29292f;box-shadow:0 14px 35px #0008;border-radius:20px}
+.hero{background:linear-gradient(125deg,#19191e,#09090b 70%);border:1px solid #303036;box-shadow:none}
+.eyebrow{color:#fa5266}
+input,textarea,select{background:#09090b!important;border-color:#38383f!important;color:#fff!important}
+.subscriber-banner{border-color:#25764a;background:#092218;box-shadow:none}
+.plan-highlight{padding:22px;border:1px solid #35353b;border-radius:18px;background:linear-gradient(120deg,#17171b,#0b0b0d)}
+.plan-highlight h2{font-size:clamp(28px,4vw,40px);margin:5px 0}
+.cover{border-radius:14px}
+.artist-chip{background:#1c1c21;border-color:#36363d;color:#f3f3f5}
+.request-panel{background:#0b0b0e;border-color:#34343b}
+.notice{background:#241014;border-color:#69212d;color:#ffdce1}
+footer{border-color:#28282e}
+
+/* Private chat interface */
+.chat-id-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#17171b,#101014);border:1px solid #3b3b43;border-radius:16px;padding:16px;margin:14px 0}
+.chat-id{font-size:25px;font-weight:900;letter-spacing:1.5px;color:#fa5266}
+.chat-columns{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.5fr);gap:14px;margin-top:14px}
+.chat-list{display:flex;flex-direction:column;gap:8px}
+.chat-list-item{width:100%;text-align:left;background:#18181d;border:1px solid #34343b;color:#fff;border-radius:12px;padding:12px}
+.chat-list-item.selected{border-color:#fa5266;background:#241216}
+.chat-window{min-height:310px;display:flex;flex-direction:column;gap:12px}
+.chat-messages{display:flex;flex-direction:column;gap:9px;min-height:190px;max-height:360px;overflow:auto;padding:8px}
+.chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#242429;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{background:#54202a;align-self:flex-end}
+.chat-compose{display:flex;gap:8px;align-items:center}.chat-compose input{min-width:0}
+.chat-request{border:1px solid #36363d;border-radius:12px;padding:11px;margin:8px 0;background:#151519}
+.chat-empty{display:grid;place-items:center;text-align:center;min-height:230px;color:#a5a5ad}
+@media(max-width:650px){.chat-columns{grid-template-columns:1fr}.chat-id{font-size:21px}}
+@media(max-width:700px){header{align-items:flex-start}.brand{font-size:22px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand">EP <span>SONG</span></div><nav id="nav" class="hidden">
+<button class="navbtn active" data-page="discover">Discover</button><button class="navbtn" data-page="community">Community</button><button class="navbtn" data-page="chat">Private Chat</button><button class="navbtn" data-page="profile">My profile</button><button class="navbtn" data-page="upload">Upload</button><button class="navbtn" data-page="support">Support</button><button class="secondary" id="logout">Log out</button></nav></header>
+<section id="auth">
+ <div class="panel" style="max-width:440px;margin:7vh auto"><div class="eyebrow">Music & community</div><h1 id="authHeading">Welcome to EP SONGS</h1><p id="authDescription" class="muted">Sign in with your email and password, or create a new account.</p>
+ <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+ <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div>
+ <button id="enterSite" type="button" style="width:100%">SIGN IN</button>
+ <button id="toggleAuthMode" class="secondary" type="button" style="width:100%;margin-top:10px">Create a new account</button>
+ <button id="resetPassword" class="navbtn" type="button" style="width:100%;margin-top:8px">Forgot password?</button>
+ <p id="authStatus" class="status" aria-live="polite"></p><p class="small muted">Use an email address you can access. If email confirmation is enabled, confirm your address before signing in.</p></div>
+</section>
+<main id="app" class="hidden">
+<section id="discoverPage"><div class="hero"><div class="eyebrow">Find your next favourite sound</div><h1>Your music.<br>Your community.</h1><p class="muted">Discover music from independent artists and share your own creative work.</p><div class="subscriber-banner" role="status" aria-label="EP SONGS music community"><span class="live-dot" aria-hidden="true"></span><span class="subscriber-number">EP</span><span class="subscriber-label">MUSIC COMMUNITY</span></div><button onclick="go('community')">Explore the community</button></div><div class="section plan-highlight"><div class="eyebrow">Listening membership</div><h2>$50 / week</h2><p class="muted">Choose one or more weeks. Four weeks (monthly period) is $200. Subscription requests are sent to support for confirmation; this page does not charge your card automatically.</p></div><div class="section">
+<div class="eyebrow">Listen and discover</div><h2>Music library</h2>
+<p class="muted small">Browse approved member uploads. Only recordings actually uploaded and approved by EP SONGS are listed here.</p>
+<div class="panel" style="margin:14px 0">
+<div class="eyebrow">Featured artists</div>
+<div><span class="artist-chip">Jungkook</span><span class="artist-chip">Jimin</span><span class="artist-chip">Jin</span></div>
+<p class="small muted">Artist spotlights only. This page does not claim these artists have endorsed EP SONG or collaborated on the generated catalog listings.</p>
+</div>
+<div class="catalog-tools">
+<input id="songSearch" type="search" placeholder="Search song or artist">
+<select id="songGenre"><option value="">All styles</option><option>Pop</option><option>R&B</option><option>Afro-fusion</option><option>Electronic</option><option>Acoustic</option><option>Hip-hop</option><option>Indie</option></select>
+</div>
+<div id="catalogCount" class="muted small"></div>
+<div id="songs" class="grid"></div>
+<div class="pager"><button id="prevSongs" class="secondary">Previous</button><span id="songPageLabel" class="small muted"></span><button id="nextSongs" class="secondary">Next</button></div>
+</div></section>
+<section id="communityPage" class="hidden"><div class="eyebrow">Community</div><h1>Posts from members</h1><div id="posts" class="grid"></div></section>
+<section id="chatPage" class="hidden"><div class="eyebrow">Member connections</div><h1>Private Chat</h1><p class="muted">Find members by Private ID. Conversations open after the recipient accepts your request.</p><div class="chat-id-card"><div><div class="small muted">YOUR PRIVATE ID</div><div id="myPrivateId" class="chat-id">EP-000000</div></div><button type="button" class="secondary" id="copyPrivateId">Copy ID</button></div><div class="panel"><h2>Find a member</h2><div class="row"><div class="field" style="flex:2"><label for="findPrivateId">Enter their Private ID</label><input id="findPrivateId" maxlength="12" placeholder="EP-123456"></div><div class="field" style="align-self:end"><button id="sendChatRequest" type="button">Send chat request</button></div></div><p id="chatRequestStatus" class="status" aria-live="polite"></p></div><div class="chat-columns"><div class="panel"><h2>Chat requests</h2><div id="incomingChatRequests"></div><h2 style="margin-top:20px">Your conversations</h2><div id="chatContacts" class="chat-list"></div><h3 style="margin-top:20px">Sent requests</h3><div id="sentChatRequests"></div></div><div class="panel chat-window"><div id="chatWindowTitle"><h2>Messages</h2><p class="small muted">Choose an accepted conversation to start chatting.</p></div><div id="chatMessages" class="chat-messages"><div class="chat-empty">Your private conversations will appear here.</div></div><form id="chatCompose" class="chat-compose hidden"><input id="chatMessageInput" maxlength="1000" placeholder="Write a message..." autocomplete="off"><button type="submit" aria-label="Send message">Send</button></form></div></div></section>
+<section id="profilePage" class="hidden"><div class="eyebrow">Your space</div><h1>My profile</h1><div class="panel"><div class="row"><img id="myAvatar" class="profilepic" alt="Profile picture"><div><h2 id="myEmail"></h2><p id="membership" class="muted"></p></div></div><div class="field"><label>Display name</label><input id="displayName" maxlength="50" placeholder="Your artist or display name"></div><div class="field"><label>Bio</label><textarea id="bio" maxlength="500" placeholder="Tell the community about yourself"></textarea></div><div class="field"><label>Profile photo</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></div><button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p></div></section>
+<section id="uploadPage" class="hidden"><div class="eyebrow">Creator studio</div><h1>Upload your work</h1><div id="lockedUpload" class="panel"><h2>Creator Upload Membership</h2><p class="muted">This is separate from listening subscriptions. An active creator membership is required only to upload songs and publish photo posts.</p><h2>$200 / year</h2><p class="muted">Listening subscriptions are selected separately from each song’s Listen button.</p><button id="subscribe">Continue · $200 creator membership</button><p class="small muted">Payment is handled by the connected payment provider. Your membership activates only after payment confirmation.</p></div>
+<div id="uploadForms" class="hidden"><div class="panel"><h2>Upload a song</h2><div class="field"><label>Song title</label><input id="songTitle" maxlength="100"></div><div class="field"><label>Artist name</label><input id="artistName" maxlength="100"></div><div class="field"><label>Audio file (MP3, WAV, M4A)</label><input id="audioFile" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/x-m4a"></div><button id="uploadSong">Upload song</button><p id="songStatus" class="status"></p></div>
+<div class="panel" style="margin-top:14px"><h2>Create a photo post</h2><div class="field"><label>Caption</label><textarea id="postCaption" maxlength="1000"></textarea></div><div class="field"><label>Photo</label><input id="postFile" type="file" accept="image/jpeg,image/png,image/webp"></div><button id="publishPost">Publish post</button><p id="postStatus" class="status"></p></div></div></section>
+<section id="supportPage" class="hidden"><div class="eyebrow">Help centre</div><h1>Customer support</h1><div class="panel"><p id="checkoutSupportNote" class="muted">For account, billing, music or safety questions, contact EP SONG support.</p><div class="field"><label for="supportCountry">Select your country</label><select id="supportCountry" required><option value="">Choose your country</option></select><p id="supportCountryHint" class="small" aria-live="polite" style="color:#39df91;margin:4px 0 0">Please select your country before sending a support request.</p></div><div class="field"><label for="supportName">Your name</label><input id="supportName" maxlength="80" placeholder="Your name"></div><div class="field"><label for="supportEmail">Reply email</label><input id="supportEmail" type="email" maxlength="120" placeholder="you@example.com"></div><div class="field"><label for="supportMessage">Message</label><textarea id="supportMessage" maxlength="2000" placeholder="Tell us how we can help..."></textarea></div><div class="field"><label for="giftReceipt">Gift-card receipt / proof of purchase (optional)</label><input id="giftReceipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="small muted">Upload a receipt image or PDF only. Do not upload gift-card PINs, redemption codes, or photos showing the full code.</p><p id="giftReceiptName" class="small muted" aria-live="polite">No receipt selected.</p></div><button id="sendSupport">Prepare support email</button><p id="supportStatus" class="status"></p><p class="small muted">Your email app will open with the message prepared for customersupport1602@gmail.com. The selected receipt stays on this device and is NOT attached automatically. A secure upload service must be connected before receipts can be transmitted. Never include passwords, gift-card PINs, or full payment-card details.</p></div></section>
+</main><footer>EP SONG · Music discovery and creator community. Upload only music and images you own or have permission to share.</footer>
+</div>
+<script>
+/* Configure these two public Supabase project values before deployment.
+   The anon key is designed for browser use; protect data with the included RLS policies.
+   Never put a service-role key or Stripe secret in this file. */
+const SUPABASE_URL = "https://fvinouppsbirpgfcujkj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_JlVxxUGNPVo3aJPGbi_cbw_gUgU0fa2";
+const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+const sb = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let user=null, profile=null, audio=null;
+let authMode = "signin";
+const $=id=>document.getElementById(id);
+function status(id,msg){$(id).textContent=msg}
+const previewMode=false;
+const styles=["Pop","R&B","Afro-fusion","Electronic","Acoustic","Hip-hop","Indie"];
+const titleWords=["Afterglow","Blue Sky","City Lights","Daydream","Echoes","Evergreen","Falling Stars","Golden Hour","Heartbeat","Into The Night","Just Breathe","Kindred","Lost & Found","Moonlight","New Roads","Open Roads","Paper Planes","Quiet Places","Runaway","Silver Lining","Starlight","The Journey","Unwritten","Velvet Sky","Wildflower"];
+const koreanTitleWords=["잔광","푸른 하늘","도시의 불빛","백일몽","메아리","상록수","별똥별","골든 아워","심장 박동","밤 속으로","그냥 숨 쉬어","소중한 인연","잃어버린 것과 찾은 것","달빛","새로운 길","열린 길","종이비행기","고요한 곳","도망","희망의 빛","별빛","여정","미완성","벨벳 하늘","야생화"];
+function displaySongTitle(title){const i=titleWords.findIndex(t=>title===t||title.startsWith(t+" "));return i<0?title+" · 한국어 제목":title+" · "+koreanTitleWords[i];}
+// Real Korean music acts are included alongside clearly fictional catalogue-stage names.
+const koreanArtists=["Kim Lee","Jungkook","Jimin","Jin","RM","SUGA","j-hope","V","BTS","BLACKPINK","Jisoo","Jennie","Rosé","Lisa","IU","Taeyeon","Baekhyun","Kai","D.O.","Chen","Chanyeol","Sehun","Suho","Red Velvet","Wendy","Seulgi","Joy","Yeri","TWICE","Nayeon","Jeongyeon","Momo","Sana","Jihyo","Mina","Dahyun","Chaeyoung","Tzuyu","Stray Kids","Bang Chan","Lee Know","Changbin","Hyunjin","Han","Felix","Seungmin","I.N","ATEEZ","Hongjoong","Seonghwa","Yunho","Yeosang","San","Mingi","Wooyoung","Jongho","SEVENTEEN","S.Coups","Jeonghan","Joshua","Jun","Hoshi","Wonwoo","Woozi","DK","Mingyu","The8","Seungkwan","Vernon","Dino","TXT","Soobin","Yeonjun","Beomgyu","Taehyun","Huening Kai","ENHYPEN","Jungwon","Heeseung","Jay","Jake","Sunghoon","Sunoo","Ni-ki","NewJeans","Minji","Hanni","Danielle","Haerin","Hyein","IVE","An Yujin","Gaeul","Rei","Jang Wonyoung","Liz","Leeseo","LE SSERAFIM","Kim Chaewon","Sakura","Huh Yunjin","Kazuha","Hong Eunchae","aespa","Karina","Giselle","Winter","Ningning","NCT 127","NCT DREAM","WayV","RIIZE","ZEROBASEONE","BOYNEXTDOOR","TWS","DAY6","Young K","Wonpil","Sungjin","Dowoon","SHINee","Onew","Key","Minho","Taemin","Girls' Generation","Hyoyeon","Yuri","Sooyoung","Seohyun","2NE1","CL","AKMU","Lee Suhyun","Zico","Jay Park","Crush","DEAN","Heize","BIBI","Zion.T","Paul Kim","10cm","G-Dragon","Taeyang","Daesung","Psy","Rain","BoA","Sunmi","Chungha","HyunA","Hwasa","Solar","Wheein","Moonbyul","Mamamoo","Oh My Girl","Apink","STAYC","KISS OF LIFE","NMIXX","ITZY","EXID","fromis_9","Kep1er","LOONA","ARTMS","Dreamcatcher","The Boyz","MONSTA X","P1Harmony","TREASURE","iKON","WINNER","BTOB","Highlight","Infinite","B.A.P","TVXQ","Super Junior","2PM","2AM","FTISLAND","CNBLUE","Epik High","Jannabi","HYUKOH","N.Flying","Xdinary Heroes","QWER","AKMU","Lee Hi","Younha","Ailee","K.Will","Gummy","Kim Bum Soo","Baek Ji Young","Lim Young Woong","Lee Mujin","Hwang Chi Yeul","Forestella","LUCY","ONEWE","The Rose","Bolbbalgan4","Urban Zakapa","Davichi","MeloMance","Jukjae","Car the garden","Colde","Sam Kim","Eric Nam","Keshi"];
+const surnames=["Kim","Lee","Park","Choi","Jung","Kang","Cho","Yoon","Jang","Lim","Han","Shin","Seo","Kwon","Hwang","Song","Ahn","Jeon","Hong","Oh"];
+const givenNames=["Minjun","Seojun","Jiho","Hyunwoo","Jiwon","Minseo","Yejun","Haneul","Siyoon","Dohyun","Jisoo","Yuna","Soyeon","Eunji","Harin","Nari","Joon","Taemin","Sumin","Ara","Daeun","Hajun","Jieun","Sora","Yujin","Jimin","Jinwoo","Mirae","Eunwoo","Seoyeon"];
+const generatedKoreanArtists=Array.from({length:1200},(_,i)=>surnames[i%surnames.length]+" "+givenNames[(i*7+Math.floor(i/20))%givenNames.length]+(i>=givenNames.length?" "+(Math.floor(i/givenNames.length)+1):""));
+const catalogArtists=[...new Set([...koreanArtists,...generatedKoreanArtists])];
+const catalog=Array.from({length:12000},(_,i)=>({
+  id:i+1,
+  title:titleWords[i%titleWords.length]+(i>=titleWords.length?" "+String(Math.floor(i/titleWords.length)+1):""),
+  artist:i%12===0?"Kim Lee":catalogArtists[(i*7+Math.floor(i/11))%catalogArtists.length],
+  genre:styles[(i*3+Math.floor(i/19))%styles.length]
+}));
+const coverFaces=["🎤","🎧","🎙️","👩🏻‍🎤","👨🏻‍🎤","🎼","🌙","⭐","🎹","🎸","🪩","🎶"];
+const coverGradients=["linear-gradient(135deg,#38204f,#a34d82)","linear-gradient(135deg,#123c55,#4b86a5)","linear-gradient(135deg,#60351f,#d58c55)","linear-gradient(135deg,#1d4b40,#68a88b)","linear-gradient(135deg,#402d70,#8171c8)","linear-gradient(135deg,#682b3f,#c56a83)","linear-gradient(135deg,#29334f,#6f89ba)","linear-gradient(135deg,#53451e,#b7a04b)"];
+
+let songPage=0;
+const pageSize=50;
+let currentSongList=catalog;
+function weeklySubscriptionPrice(weeks){
+  return Math.max(1, Number(weeks) || 1) * 50;
+}
+function subscriptionDuration(weeks){return weeks===1?"1 week":`${weeks} weeks`;}
+const availableCountries=["Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Republic)", "Costa Rica", "Côte d’Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "São Tomé and Príncipe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Türkiye", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe", "Kosovo"];
+const countryOptions=availableCountries.map(c=>`<option value="${c.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}">${c}</option>`).join("");
+function requestMarkup(song){
+  const options=Array.from({length:52},(_,i)=>{
+    const weeks=i+1, amount=weeklySubscriptionPrice(weeks);
+    const label=weeks===4?"4 weeks · Monthly":subscriptionDuration(weeks);
+    return `<option value="${weeks}"${weeks===1?" selected":""}>${label} — $${amount.toLocaleString("en-US")}</option>`;
+  }).join("");
+  return `<div class="request-panel" data-subscription-panel="${song.id}">
+    <label for="country-${song.id}">Select your country before contacting support</label>
+    <select id="country-${song.id}" data-country="${song.id}" required style="width:100%;margin:7px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0e0e18;color:white;padding:12px">
+      <option value="">Choose your country</option>${countryOptions}
+    </select>
+    <label>Choose your listening subscription</label>
+    <div class="request-bar"><select aria-label="Choose listening subscription duration" data-amount="${song.id}">${options}</select><button type="button" data-request="${song.id}">Contact support</button></div>
+    <p class="duration-note" data-duration="${song.id}">Subscription duration: 1 week · Price: $50</p>
+    <label style="display:block;margin-top:9px">Message description</label><textarea data-description="${song.id}" rows="2" placeholder="Write your message to customer support..."></textarea>
+  </div>`;
+}
+function updateDuration(card){
+  const weeks=Number(card.querySelector('select[data-amount]')?.value||1);
+  const note=card.querySelector('[data-duration]');
+  if(note)note.textContent=`Subscription duration: ${subscriptionDuration(weeks)} · Price: $${weeklySubscriptionPrice(weeks).toLocaleString("en-US")}`;
+}
+function sendSongRequest(song,weeks,description,country){
+  if(!country){
+    alert("Please select your country before contacting EP SONG support.");
+    return;
+  }
+  const amount=weeklySubscriptionPrice(Number(weeks));
+  const duration=subscriptionDuration(Number(weeks));
+  const subject=encodeURIComponent("EP SONG listening subscription request");
+  const body=encodeURIComponent(
+`Hello EP SONG Support,
+
+I would like to ask about a listening subscription for this song listing:
+
+Song: ${song.title}
+Artist: ${song.artist}
+Selected duration: ${duration}
+Selected amount: $${amount.toLocaleString("en-US")}
+Country: ${country}
+
+Description / message:
+${description || "No additional details provided."}
+
+Please send me the next steps and confirm the subscription details. I understand this message is a request only and is not a payment. Please confirm the subscription start and expiry dates before payment.
+
+Thank you.`
+  );
+  window.location.href=`mailto:customersupport1602@gmail.com?subject=${subject}&body=${body}`;
+}
+function renderSongs(){
+  const search=($("songSearch")?.value||"").trim().toLowerCase();
+  const genre=$("songGenre")?.value||"";
+  currentSongList=catalog.filter(s=>(!genre||s.genre===genre)&&(!search||(s.title+" "+s.artist).toLowerCase().includes(search)));
+  const totalPages=Math.max(1,Math.ceil(currentSongList.length/pageSize));
+  songPage=Math.min(songPage,totalPages-1);
+  const visible=currentSongList.slice(songPage*pageSize,(songPage+1)*pageSize);
+  $("songs").innerHTML="";
+  visible.forEach(song=>{
+    const card=document.createElement("article");
+    card.className="card song-card";
+    card.innerHTML=`<div class="cover" style="--cover:${coverGradients[(song.id*5)%coverGradients.length]}"><span class="cover-face">${coverFaces[(song.id*3)%coverFaces.length]}</span><small>EP SONG · K-MUSIC</small></div><h3></h3><p class="song-meta"></p><p class="small muted">Catalog listing · ${song.genre}</p><button class="secondary" type="button">Listen</button>${requestMarkup(song)}`;
+    card.querySelector("h3").textContent=displaySongTitle(song.title);
+    card.querySelector(".song-meta").textContent=song.artist;
+    card.querySelector("button.secondary").onclick=()=>{const panel=card.querySelector(".request-panel");panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"nearest"});};
+    const amountSelect=card.querySelector("select[data-amount]");
+    amountSelect.addEventListener("change",()=>updateDuration(card));
+    updateDuration(card);
+    card.querySelector("[data-request]").onclick=()=>sendSongRequest(song,Number(amountSelect.value),card.querySelector("[data-description]").value.trim(),card.querySelector("select[data-country]").value);
+    $("songs").appendChild(card);
+  });
+  $("catalogCount").textContent=`Showing ${visible.length? songPage*pageSize+1:0}–${Math.min((songPage+1)*pageSize,currentSongList.length)} of ${currentSongList.length.toLocaleString()} matching listings · 10,000 total`;
+  $("songPageLabel").textContent=`Page ${songPage+1} of ${totalPages}`;
+  $("prevSongs").disabled=songPage===0;
+  $("nextSongs").disabled=songPage>=totalPages-1;
+}
+const previewPosts=[
+  {name:"Nova Lane",caption:"Working on something new. Can't wait to share it with you."},
+  {name:"Ari Rivers",caption:"A little inspiration from today's studio session."},
+  {name:"Mika Sol",caption:"Music brings people together. What are you listening to today?"}
+];
+function renderPreview(){
+  if(!previewMode)return;
+  renderSongs();
+  $("posts").innerHTML="";
+  previewPosts.forEach(p=>{const card=document.createElement("article");card.className="card";card.innerHTML=`<div class="cover">✦</div><h3></h3><p class="muted"></p>`;card.querySelector("h3").textContent=p.name;card.querySelector("p").textContent=p.caption;$("posts").appendChild(card)});
+}
+function enterPreview(email){user={email};$("myEmail").textContent=email;$("membership").textContent="Free member · Listening and browsing enabled";$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");const saved=JSON.parse(localStorage.getItem("epsong-profile")||"{}");$("displayName").value=saved.displayName||"";$("bio").value=saved.bio||"";renderPreview();go("discover");}
+function go(page){["discover","community","chat","profile","upload","support"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="chat")renderPrivateChat();if(page==="community")loadPosts();if(page==="discover")loadSongs();if(page==="profile")loadProfile();if(page==="upload")checkMembership();if(page==="support"){const selected=$("supportCountry").value;$("supportCountryHint").textContent=selected?"Country selected: "+selected:"Please select your country before sending a support request.";$("supportCountryHint").style.color="#39df91";}window.scrollTo({top:0,behavior:"smooth"})}
+window.go=go;document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.page));
+$("supportCountry").innerHTML=`<option value="">Choose your country</option>${countryOptions}`;
+$("supportCountry").addEventListener("change",()=>{$("supportCountryHint").textContent=$("supportCountry").value?"Country selected: "+$("supportCountry").value:"Please select your country before sending a support request.";$("supportCountryHint").style.color="#39df91";});
+$("songSearch").addEventListener("input",()=>{songPage=0;renderSongs()});
+$("songGenre").addEventListener("change",()=>{songPage=0;renderSongs()});
+$("prevSongs").onclick=()=>{songPage=Math.max(0,songPage-1);renderSongs()};
+$("nextSongs").onclick=()=>{songPage++;renderSongs()};
+// Private chat prototype: conversations and requests are stored only in this browser.
+function privateChatStore(){try{return JSON.parse(localStorage.getItem("epsong-private-chat")||'{"requests":[],"messages":[]}')}catch(e){return {requests:[],messages:[]}}}
+function savePrivateChatStore(data){localStorage.setItem("epsong-private-chat",JSON.stringify(data))}
+function makePrivateId(email){let h=2166136261;for(let i=0;i<email.toLowerCase().trim().length;i++){h^=email.toLowerCase().trim().charCodeAt(i);h=Math.imul(h,16777619)}return "EP-"+String((h>>>0)%1000000).padStart(6,"0")}
+function activePrivateId(){return user?.email?makePrivateId(user.email):""}
+function renderPrivateChat(){
+  if(!user)return;
+  const myId=activePrivateId();$("myPrivateId").textContent=myId;
+  const data=privateChatStore();
+  const incoming=data.requests.filter(r=>r.to===myId&&r.status==="pending");
+  const outgoing=data.requests.filter(r=>r.from===myId&&r.status==="pending");
+  const accepted=data.requests.filter(r=>r.status==="accepted"&&(r.from===myId||r.to===myId));
+  $("incomingChatRequests").innerHTML=incoming.length?"":"<p class='small muted'>No new requests.</p>";
+  incoming.forEach(r=>{const el=document.createElement("div");el.className="chat-request";const p=document.createElement("p");p.textContent="Request from "+r.from;const row=document.createElement("div");row.className="row";const yes=document.createElement("button");yes.textContent="Accept";yes.onclick=()=>{r.status="accepted";savePrivateChatStore(data);renderPrivateChat()};const no=document.createElement("button");no.textContent="Decline";no.className="secondary";no.onclick=()=>{r.status="declined";savePrivateChatStore(data);renderPrivateChat()};row.append(yes,no);el.append(p,row);$("incomingChatRequests").append(el)});
+  $("sentChatRequests").innerHTML=outgoing.length?"":"<p class='small muted'>No pending sent requests.</p>";
+  outgoing.forEach(r=>{const p=document.createElement("p");p.className="small muted";p.textContent="To "+r.to+" · Waiting for approval";$("sentChatRequests").append(p)});
+  $("chatContacts").innerHTML="";
+  accepted.forEach(r=>{const other=r.from===myId?r.to:r.from;const b=document.createElement("button");b.type="button";b.className="chat-list-item"+(activeChatPartner===other?" selected":"");b.textContent=other;b.onclick=()=>{activeChatPartner=other;renderPrivateChat()};$("chatContacts").append(b)});
+  if(!accepted.length){const p=document.createElement("p");p.className="small muted";p.textContent="Accepted conversations will appear here.";$("chatContacts").append(p)}
+  renderChatMessages();
+}
+let activeChatPartner="";
+function renderChatMessages(){
+  const myId=activePrivateId(),data=privateChatStore();
+  const approved=data.requests.some(r=>r.status==="accepted"&&((r.from===myId&&r.to===activeChatPartner)||(r.to===myId&&r.from===activeChatPartner)));
+  if(!activeChatPartner||!approved){$("chatWindowTitle").innerHTML="<h2>Messages</h2><p class='small muted'>Choose an accepted conversation to start chatting.</p>";$("chatMessages").innerHTML="<div class='chat-empty'>Your private conversations will appear here.</div>";$("chatCompose").classList.add("hidden");return}
+  $("chatWindowTitle").innerHTML="";const h=document.createElement("h2");h.textContent=activeChatPartner;const sub=document.createElement("p");sub.className="small muted";sub.textContent="Private conversation";$("chatWindowTitle").append(h,sub);
+  $("chatMessages").innerHTML="";const msgs=data.messages.filter(m=>(m.from===myId&&m.to===activeChatPartner)||(m.from===activeChatPartner&&m.to===myId));
+  if(!msgs.length){const empty=document.createElement("div");empty.className="chat-empty";empty.textContent="Say hello to start the conversation.";$("chatMessages").append(empty)}
+  msgs.forEach(m=>{const b=document.createElement("div");b.className="chat-bubble"+(m.from===myId?" mine":"");b.textContent=m.text;$("chatMessages").append(b)});
+  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;$("chatCompose").classList.remove("hidden");
+}
+$("copyPrivateId").onclick=()=>{const id=activePrivateId();if(navigator.clipboard?.writeText){navigator.clipboard.writeText(id).then(()=>status("chatRequestStatus","Private ID copied." )).catch(()=>status("chatRequestStatus",id))}else status("chatRequestStatus",id)};
+$("sendChatRequest").onclick=()=>{const target=$("findPrivateId").value.trim().toUpperCase(),mine=activePrivateId();if(!/^EP-\d{6}$/.test(target)){status("chatRequestStatus","Enter a valid Private ID in the format EP-123456.");return}if(target===mine){status("chatRequestStatus","You cannot send a request to your own ID.");return}const data=privateChatStore();if(data.requests.some(r=>r.from===mine&&r.to===target&&["pending","accepted"].includes(r.status))){status("chatRequestStatus","A request or conversation already exists with this ID.");return}data.requests.push({from:mine,to:target,status:"pending",createdAt:Date.now()});savePrivateChatStore(data);status("chatRequestStatus","Chat request sent. The conversation will open if the member accepts.");$("findPrivateId").value="";renderPrivateChat()};
+$("chatCompose").addEventListener("submit",e=>{e.preventDefault();const textValue=$("chatMessageInput").value.trim();if(!textValue||!activeChatPartner)return;const data=privateChatStore();data.messages.push({from:activePrivateId(),to:activeChatPartner,text:textValue,createdAt:Date.now()});savePrivateChatStore(data);$("chatMessageInput").value="";renderChatMessages()});
+function showSignedIn(){ $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");$("myEmail").textContent=user.email;go("discover");loadProfile(); }
+async function init(){
+  if(!sb){
+    status("authStatus","Supabase is not configured. Check the project URL and publishable key.");
+    $("enterSite").disabled=true;
+    return;
+  }
+  const {data,error}=await sb.auth.getSession();
+  if(error) status("authStatus",error.message);
+  await handleAuthSession(data?.session||null);
+  sb.auth.onAuthStateChange((_event,session)=>{
+    setTimeout(()=>handleAuthSession(session),0);
+  });
+}
+async function handleAuthSession(session){
+  user=session?.user||null;
+  if(user){
+    $("auth").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");
+    $("myEmail").textContent=user.email||"";
+    go("discover");
+    await loadProfile();
+  }else{
+    $("app").classList.add("hidden");$("nav").classList.add("hidden");$("auth").classList.remove("hidden");
+  }
+}
+function setAuthMode(mode){
+  authMode=mode;
+  const signup=mode==="signup";
+  $("authHeading").textContent=signup?"Create your EP SONGS account":"Welcome to EP SONGS";
+  $("authDescription").textContent=signup?"Create an account using your email address and a password.":"Sign in with your email and password, or create a new account.";
+  $("enterSite").textContent=signup?"CREATE ACCOUNT":"SIGN IN";
+  $("toggleAuthMode").textContent=signup?"I already have an account":"Create a new account";
+  $("password").autocomplete=signup?"new-password":"current-password";
+  status("authStatus","");
+}
+$("toggleAuthMode").onclick=()=>setAuthMode(authMode==="signin"?"signup":"signin");
+$("enterSite").onclick=async()=>{
+  const email=$("email").value.trim(), password=$("password").value;
+  if(!sb){status("authStatus","Supabase is not configured. Check the project URL and publishable key.");return}
+  if(!email||!$("email").checkValidity()){status("authStatus","Enter a valid email address.");$("email").focus();return}
+  if(password.length<8){status("authStatus","Your password must be at least 8 characters.");$("password").focus();return}
+  $("enterSite").disabled=true;
+  status("authStatus",authMode==="signup"?"Creating your account…":"Signing in…");
+  try{
+    const result=authMode==="signup"
+      ? await sb.auth.signUp({email,password})
+      : await sb.auth.signInWithPassword({email,password});
+    if(result.error) throw result.error;
+    if(authMode==="signup" && !result.data.session){
+      status("authStatus","Account created. Check your email for a confirmation link, then return here to sign in.");
+      setAuthMode("signin");
+    }else{
+      status("authStatus","Signed in successfully.");
+    }
+  }catch(err){
+    status("authStatus",err.message||"Authentication failed. Please try again.");
+  }finally{$("enterSite").disabled=false}
+};
+$("resetPassword").onclick=async()=>{
+  const email=$("email").value.trim();
+  if(!sb){status("authStatus","Supabase is not configured.");return}
+  if(!email||!$("email").checkValidity()){status("authStatus","Enter your email address first.");$("email").focus();return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  status("authStatus",error?error.message:"If an account exists for that email, a password-reset link will be sent.");
+};
+$("password").addEventListener("keydown",event=>{if(event.key==="Enter")$("enterSite").click()});
+$("logout").onclick=async()=>{
+  if(audio){audio.pause();audio=null}
+  if(sb) await sb.auth.signOut();
+  user=null;profile=null;activeChatPartner="";
+  $("app").classList.add("hidden");$("nav").classList.add("hidden");$("auth").classList.remove("hidden");
+  $("email").value="";$("password").value="";status("authStatus","You have signed out.");
+};
+async function loadSongs(){if(!sb)return;const {data,error}=await sb.from("songs").select("id,title,artist_name,storage_path,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);if(error){$("songs").textContent=error.message;return}$("songs").innerHTML="";for(const s of data){const song={id:s.id,title:s.title,artist:s.artist_name||"Independent artist"};const card=document.createElement("article");card.className="card song-card";card.innerHTML=`<div class="cover" style="--cover:${coverGradients[(song.id*5)%coverGradients.length]}"><span class="cover-face">${coverFaces[(song.id*3)%coverFaces.length]}</span><small>EP SONG · K-MUSIC</small></div><h3></h3><p class="muted"></p><button class="secondary" type="button">Listen</button>${requestMarkup(song)}`;card.querySelector("h3").textContent=displaySongTitle(song.title);card.querySelector("p").textContent=song.artist;card.querySelector("button.secondary").onclick=()=>{const panel=card.querySelector(".request-panel");panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"nearest"});};const amountSelect=card.querySelector("select[data-amount]");amountSelect.addEventListener("change",()=>updateDuration(card));updateDuration(card);card.querySelector("[data-request]").onclick=()=>sendSongRequest(song,Number(amountSelect.value),card.querySelector("[data-description]").value.trim(),card.querySelector("select[data-country]").value);$("songs").appendChild(card)}}
+async function loadPosts(){if(!sb)return;const {data,error}=await sb.from("posts").select("id,caption,image_path,created_at,profiles(display_name,avatar_path)").order("created_at",{ascending:false}).limit(30);if(error){$("posts").textContent=error.message;return}$("posts").innerHTML="";for(const p of data){const card=document.createElement("article");card.className="card";const who=p.profiles?.display_name||"EP SONG member";const {data:asset}=await sb.storage.from("posts").createSignedUrl(p.image_path,3600);card.innerHTML=`<h3></h3><p class="muted"></p><img class="postimg" alt="Community post photo">`;card.querySelector("h3").textContent=who;card.querySelector("p").textContent=p.caption||"";card.querySelector("img").src=asset?.signedUrl||"";$("posts").appendChild(card)}}
+async function loadProfile(){if(!sb||!user)return;let {data}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();profile=data;if(!data){const {data:created}=await sb.from("profiles").insert({id:user.id}).select().single();profile=created} $("displayName").value=profile?.display_name||"";$("bio").value=profile?.bio||"";$("membership").textContent=profile?.subscription_status==="active"&&profile?.subscription_expires_at&&new Date(profile.subscription_expires_at)>new Date()?"Creator membership active until "+new Date(profile.subscription_expires_at).toLocaleDateString():"Free member · Listening and browsing enabled";$("myAvatar").src=profile?.avatar_path?(await sb.storage.from("avatars").createSignedUrl(profile.avatar_path,3600)).data?.signedUrl:"";}
+async function hasActiveMembership(){const {data}=await sb.from("profiles").select("subscription_status,subscription_expires_at").eq("id",user.id).single();return data?.subscription_status==="active"&&data.subscription_expires_at&&new Date(data.subscription_expires_at)>new Date()}
+async function checkMembership(){if(previewMode){$("lockedUpload").classList.remove("hidden");$("uploadForms").classList.add("hidden");return}if(!sb||!user)return;const active=await hasActiveMembership();$("lockedUpload").classList.toggle("hidden",active);$("uploadForms").classList.toggle("hidden",!active)}
+$("subscribe").onclick=()=>{if(!user){alert("Please sign in before continuing.");return}$("checkoutSupportNote").textContent="Your separate $200 annual creator upload membership request is ready. Listening subscriptions are selected from the Listen button on each song.";const displayName=$("displayName")?.value?.trim()||"";const replyEmail=user?.email||"";$("supportName").value=displayName;$("supportEmail").value=replyEmail;$("supportMessage").value="Hello EP SONG Support,\\n\\nI would like to ask about the separate $200 annual Creator Upload Membership so I can upload songs and publish photo posts. Please contact me with the next steps.\\n\\nThank you." ;go("support");$("supportMessage").focus()};
+$("giftReceipt").addEventListener("change",()=>{const f=$("giftReceipt").files[0];$("giftReceiptName").textContent=f?`Selected: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB) · not uploaded`:"No receipt selected.";if(f&&f.size>10*1024*1024){alert("Please choose a file smaller than 10 MB.");$("giftReceipt").value="";$("giftReceiptName").textContent="No receipt selected.";}});
+$("sendSupport").onclick=()=>{const name=$("supportName").value.trim(),email=$("supportEmail").value.trim(),message=$("supportMessage").value.trim(),country=$("supportCountry").value;if(!country){$("supportCountryHint").textContent="Please select your country first before contacting support.";$("supportCountryHint").style.color="#39df91";$("supportCountry").focus();status("supportStatus","Please select your country first.");return}if(!message){status("supportStatus","Please write a message first.");return}const subject=encodeURIComponent("EP SONG customer support request");const receipt=$("giftReceipt").files[0];const receiptNote=receipt?`\n\nReceipt selected on this device: ${receipt.name} (not attached; secure upload is not connected yet).`:"";const body=encodeURIComponent(`Country: ${country}\nName: ${name||"Not provided"}\nReply email: ${email||"Not provided"}\n\n${message}${receiptNote}`);status("supportStatus",receipt?"Opening your email app. The receipt is not attached; please wait until secure upload is enabled before sending proof of purchase.":"Opening your email app. Review the message and press Send.");location.href=`mailto:customersupport1602@gmail.com?subject=${subject}&body=${body}`};
+if(new URLSearchParams(location.search).get("subscription")==="success"){ $("checkoutSupportNote").textContent="Checkout returned successfully. Please send support your account email so the team can verify your membership status."; $("supportMessage").value="I have completed the EP SONG creator upload membership checkout. Please verify my membership and help me activate creator upload access."; setTimeout(()=>{if(user)go("support")},700)}
+$("saveProfile").onclick=async()=>{if(previewMode){localStorage.setItem("epsong-profile",JSON.stringify({displayName:$("displayName").value.trim(),bio:$("bio").value.trim()}));status("profileStatus","Profile saved on this device.");return}if(!sb||!user)return;let avatar_path=profile?.avatar_path;const f=$("avatarFile").files[0];if(f){if(f.size>5*1024*1024){status("profileStatus","Image must be 5 MB or smaller.");return}avatar_path=user.id+"/"+crypto.randomUUID()+"-"+f.name;const {error}=await sb.storage.from("avatars").upload(avatar_path,f,{upsert:false});if(error){status("profileStatus",error.message);return}}const {error}=await sb.from("profiles").upsert({id:user.id,display_name:$("displayName").value.trim(),bio:$("bio").value.trim(),avatar_path});status("profileStatus",error?.message||"Profile saved.");loadProfile()};
+$("uploadSong").onclick=async()=>{if(!(await hasActiveMembership())){checkMembership();return}const f=$("audioFile").files[0],title=$("songTitle").value.trim();if(!f||!title){status("songStatus","Add a title and choose an audio file.");return}if(f.size>50*1024*1024){status("songStatus","Audio file must be 50 MB or smaller.");return}const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;status("songStatus","Uploading…");const up=await sb.storage.from("songs").upload(path,f,{upsert:false});if(up.error){status("songStatus",up.error.message);return}const {error}=await sb.from("songs").insert({user_id:user.id,title,artist_name:$("artistName").value.trim(),storage_path:path,approved:false});status("songStatus",error?.message||"Song uploaded and submitted for review. It will appear after admin approval.")};
+$("publishPost").onclick=async()=>{if(!(await hasActiveMembership())){checkMembership();return}const f=$("postFile").files[0];if(!f){status("postStatus","Choose a photo first.");return}if(f.size>8*1024*1024){status("postStatus","Photo must be 8 MB or smaller.");return}const path=user.id+"/"+crypto.randomUUID()+"-"+f.name;status("postStatus","Uploading…");const up=await sb.storage.from("posts").upload(path,f,{upsert:false});if(up.error){status("postStatus",up.error.message);return}const {error}=await sb.from("posts").insert({user_id:user.id,caption:$("postCaption").value.trim(),image_path:path});status("postStatus",error?.message||"Post published.")};
+init();
+</script>
+
+
+
+</body></html>
